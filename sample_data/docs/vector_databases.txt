@@ -1,0 +1,14 @@
+Vector databases are specialized data stores designed to index and query high-dimensional embedding vectors efficiently. Unlike relational databases that store structured rows and columns, vector databases store dense numerical representations of text, images, audio, or other data, and support similarity search as a first-class operation.
+
+The core operation in a vector database is approximate nearest-neighbor (ANN) search. Given a query vector, the database returns the k most similar vectors by some distance metric — typically cosine distance, Euclidean (L2) distance, or dot product. Exact nearest-neighbor search is too slow at scale, so ANN algorithms like HNSW (Hierarchical Navigable Small World) and IVF (Inverted File Index) are used instead.
+
+Popular vector databases include:
+- ChromaDB: Open-source, embedded or client-server, well-suited for local development and RAG prototypes.
+- Pinecone: Fully managed cloud-native vector database with high scalability.
+- Weaviate: Open-source with built-in schema, supports hybrid search (vector + keyword).
+- Qdrant: Open-source, written in Rust, strong filtering capabilities.
+- pgvector: PostgreSQL extension that adds vector similarity search to a relational database.
+
+Choosing the right distance metric matters. Cosine distance measures the angle between vectors and is ideal for normalized embeddings like those produced by OpenAI models, since it ignores magnitude. L2 distance measures absolute position in space and is sensitive to magnitude. For text embeddings, cosine similarity is almost always preferred.
+
+Vector databases are a critical component of RAG systems, semantic search engines, recommendation systems, and image similarity search applications.

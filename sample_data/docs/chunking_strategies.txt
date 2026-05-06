@@ -1,0 +1,19 @@
+Document chunking is the process of splitting large texts into smaller segments before embedding and indexing them in a vector store. Chunking strategy has a significant impact on retrieval quality in RAG systems.
+
+Why chunking matters: embedding models produce a single fixed-length vector for an entire input. If the input is too long (e.g., a 10-page document), the embedding averages out too much detail and loses specificity. Short, focused chunks produce embeddings that better represent a single idea, making similarity search more accurate.
+
+Common chunking strategies:
+
+Fixed-size chunking: Split text into chunks of N characters or tokens with an optional overlap. Simple and predictable. The overlap (typically 10-20% of chunk size) ensures that sentences at chunk boundaries are not lost. This is the most widely used approach for general-purpose RAG.
+
+Sentence-based chunking: Split on sentence boundaries. Produces semantically coherent chunks but variable sizes. Works well when sentences are self-contained, such as in technical documentation.
+
+Paragraph-based chunking: Split on double newlines or logical paragraph breaks. Good for structured documents like articles, reports, and wikis. Chunk size is less predictable.
+
+Semantic chunking: Use an embedding model to detect topic shifts and split at semantic boundaries. More accurate but significantly more complex and expensive to compute.
+
+Recursive chunking: Attempt to split on paragraph boundaries, fall back to sentence boundaries, then fall back to character boundaries if needed. Used in LangChain's RecursiveCharacterTextSplitter and balances coherence with size control.
+
+Chunk size guidelines: For OpenAI embeddings, chunks between 256 and 512 tokens tend to work well. Too small and chunks lack enough context; too large and they become noisy. Overlap of 10-15% is a good starting point.
+
+Chunk metadata matters: storing the source file name, page number, and chunk index alongside each embedding allows the system to cite sources and helps with post-retrieval filtering.

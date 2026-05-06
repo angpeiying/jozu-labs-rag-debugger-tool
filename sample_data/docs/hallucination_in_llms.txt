@@ -1,0 +1,20 @@
+Hallucination in large language models refers to the generation of content that is factually incorrect, fabricated, or unsupported by the provided context. It is one of the most significant reliability challenges in deploying LLMs in production systems.
+
+There are two main types of hallucination:
+- Intrinsic hallucination: The model contradicts information explicitly present in the provided context or source documents.
+- Extrinsic hallucination: The model generates information that cannot be verified or refuted from the provided context — it adds details that may or may not be true.
+
+Hallucination occurs for several reasons. LLMs are trained to produce fluent, coherent text that fits the statistical patterns in their training data. When a model lacks reliable information about a topic, it may "fill in the gaps" with plausible-sounding but incorrect content. Instruction-tuned models are less prone to hallucination but not immune.
+
+In RAG systems, hallucination can still occur even with retrieved context. The model may:
+- Ignore the retrieved context and rely on its parametric memory instead.
+- Misread or misinterpret the retrieved passages.
+- Blend retrieved facts with memorized (potentially outdated) facts.
+
+Common mitigation strategies include:
+- Prompting the model to answer strictly from context and say "I don't know" when information is absent.
+- Using faithfulness evaluation metrics to score how grounded the answer is in the retrieved documents.
+- Post-generation verification by checking if each claim in the answer can be traced back to a retrieved passage.
+- Lowering the temperature parameter to make outputs more deterministic and conservative.
+
+Hallucination scores in RAG debuggers are typically computed by measuring the semantic or lexical overlap between the generated answer and the retrieved context. A low overlap suggests the answer diverged from the source material.

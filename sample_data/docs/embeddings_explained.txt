@@ -1,0 +1,13 @@
+Embeddings are dense numerical representations of data — text, images, audio — in a continuous vector space. The key property of a good embedding model is that semantically similar inputs are mapped to nearby points in that space, making similarity measurable via distance functions.
+
+Text embedding models transform a string of text into a fixed-length vector, typically 768 to 3072 dimensions depending on the model. OpenAI's text-embedding-3-small produces 1536-dimensional vectors optimized for retrieval tasks. Larger models like text-embedding-3-large produce 3072-dimensional vectors with higher accuracy but greater cost and latency.
+
+Embeddings are trained using contrastive learning: the model is trained to place similar text pairs (e.g., a question and its answer) close together and dissimilar pairs far apart. This is done using large datasets of curated positive and negative pairs.
+
+There are two main types of embedding models for RAG:
+- Bi-encoders: Encode the query and documents independently. Very fast at retrieval because document embeddings can be precomputed and cached. Used in the retrieval stage of RAG.
+- Cross-encoders: Take the query and a document as a joint input and score their relevance. More accurate but much slower — used for re-ranking a small set of candidates after initial retrieval.
+
+Sentence-level embeddings are different from token-level embeddings used inside transformer models. Sentence embeddings summarize meaning at the passage level and are what vector databases store and search over.
+
+Embedding quality directly determines retrieval quality in a RAG system. If the embedding model cannot distinguish semantically similar from dissimilar passages for your domain, retrieval will fail regardless of how good the generator is.
